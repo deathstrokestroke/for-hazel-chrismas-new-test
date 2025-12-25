@@ -1,0 +1,59 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { overflow: hidden; }
+
+/* GENERAL SLIDES */
+.slide {
+  width: 100vw;
+  height: 100vh;
+  position: absolute;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.slide.active { opacity: 1; }
+
+/* TEXT STYLE FOR ALL SLIDES */
+.fade-text {
+  position: relative;
+  z-index: 2;
+  font-family: Georgia, serif;
+  font-weight: bold;
+  font-style: italic;
+  font-size: 2rem;
+  color: white;
+  text-shadow: -2px -2px 0 red, 2px -2px 0 red, -2px 2px 0 red, 2px 2px 0 red;
+  animation: textFade 2s ease forwards;
+}
+@keyframes textFade {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* SLIDE 1 */
+.slide1 { background-image: url("slide1-bg.jpg"); background-size: cover; background-position: center; position: relative; }
+.tree { position: absolute; bottom: 0; width: 220px; z-index: 2; }
+
+/* SLIDE 2 */
+.slide2 { position: relative; overflow: hidden; }
+.slide2-bg { position: absolute; width: 100%; height: 100%; object-fit: cover; top:0; left:0; z-index:0; }
+.snow::before { content:"❄ ❄ ❄ ❄ ❄ ❄ ❄ ❄ ❄ ❄ ❄ ❄"; position:absolute; top:-10%; width:100%; font-size:2rem; animation: snowFall 8s linear infinite; z-index:1; }
+@keyframes snowFall { 0% { transform: translateY(0); } 100% { transform: translateY(120vh); } }
+.hearts-container { position:absolute; top:0; width:100%; height:100%; z-index:1; pointer-events:none; }
+
+/* SLIDE 3 */
+.slide3 { display:flex; justify-content:center; align-items:center; background:#fff; }
+.card { position:relative; width:600px; height:450px; perspective:1000px; }
+.card-front, .card-back, .card-inside-bg { width:100%; height:100%; display:block; border-radius:10px; }
+.card-inside { position:absolute; top:0; left:0; width:100%; height:100%; opacity:0; transform:rotateY(180deg); backface-visibility:hidden; transition:all 1s ease; }
+.card-message { position:absolute; top:20%; width:90%; left:5%; text-align:center; }
+
+/* SLIDE 4 */
+.slide4 { width:100vw; height:100vh; position:relative; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; overflow:hidden; }
+.slide4-bg { position:absolute; width:100%; height:100%; object-fit:cover; top:0; left:0; z-index:0; }
+.santa { position:relative; width:300px; z-index:2; animation:santaFade 2s ease forwards; margin-bottom:20px; }
+.slide4-message { position:relative; z-index:2; text-align:center; font-family:Georgia, serif; font-weight:bold; font-style:italic; color:white; text-shadow:-2px -2px 0 red,2px -2px 0 red,-2px 2px 0 red,2px 2px 0 red; opacity:0; animation:textFadeSlide4 3s ease forwards 2s; }
+@keyframes santaFade { from{opacity:0; transform:translateY(-20px);} to{opacity:1; transform:translateY(0);} }
+@keyframes textFadeSlide4 { from{opacity:0; transform:translateY(20px);} to{opacity:1; transform:translateY(0);} }
